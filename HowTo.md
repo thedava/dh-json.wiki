@@ -1,18 +1,15 @@
-= HowTo =
+# HowTo
 
 This chapter will describe you how to use this JSON parser in particular.
 
-You can also check the testing project to find your answers. Just check the [https://code.google.com/p/dh-json/source/browse/trunk/JsonLib/JsonTest/Program.cs Program.cs] from the JsonTest project to see how the JSON parser works.
+You can also check the testing project to find your answers. Just check the [Program.cs](/thedava/dh-json/blob/master/JsonLib/JsonTest/Program.cs) from the JsonTest project to see how the JSON parser works.
 
 
-
-
-
-== Encode ==
+## Encode
 
 The most common way is to build your own _JsonObject_ and fill it with values. The JsonObject class derives from the System.Collections.Generic.Hashtable class. All methods are available.
 
-<code language="csharp">
+```csharp
 var jsonObject = new JsonObject();
 
 // Direct access
@@ -20,14 +17,14 @@ jsonObject["param"] = "value";
 
 // There is also an Add method available
 jsonObject.Add("anotherParam", "moarValues");
-</code>
+```
 
 
 To encode this data you can simply call the *Json.Encode* method. 
 
-<code language="csharp">
+```csharp
 string jsonString = Json.Encode(jsonObject);
-</code>
+```
 
 
 Thats all. You can also encode other valid JSON values like Arrays, Strings, Booleans and Numbers (double).
@@ -36,51 +33,48 @@ Thats all. You can also encode other valid JSON values like Arrays, Strings, Boo
 It's always the same way:
 
 
-<code language="csharp">
+```csharp
 // The JsonArray class derives from the ArrayList class
 var jsonArray = new JsonArray();
 jsonArray.Add("value");
 string jsonString = Json.Encode(jsonArray);
-</code>
+```
 
-<code language="csharp">
+```csharp
 // String
 string jsonString = Json.Encode("value");
-</code>
+```
 
-<code language="csharp">
+```csharp
 // Double
 string jsonString = Json.Encode(0.1);
-</code>
+```
 
-<code language="csharp">
+```csharp
 // Boolean
 string jsonString = Json.Encode(true);
-</code>
+```
 
 
-
-
-
-== Decode ==
+## Decode
 
 The decode of data is a little bit more complicated. The easiest way of use is when you know how your data looks.
 
 
-If you parse an Array or an Object then you can use the default *Json.Decode* method. It will always return an object that conforms the interface [https://code.google.com/p/dh-json/source/browse/trunk/JsonLib/JsonLib/IJsonResult.cs IJsonResult].
+If you parse an Array or an Object then you can use the default *Json.Decode* method. It will always return an object that conforms the interface [IJsonResult](/thedava/dh-json/blob/master/JsonLib/JsonLib/IJsonResult.cs).
 
-<code language="csharp">
+```csharp
 // Fetch object
 JsonObject jsonObject = Json.Decode(jsonStringWithObject).ToObject();
 
 // Fetch array
 JsonArray jsonArray = Json.Decode(jsonStringWithArray).ToArray();
-</code>
+```
 
 
 If you want to decode just simple values you need to know the type of them.
 
-<code language="csharp">
+```csharp
 // Fetch string
 string stringValue = Json.DecodeString(jsonStringWithString);
 
@@ -89,14 +83,14 @@ double doubleValue = Json.DecodeDouble(jsonStringWithNumber);
 
 // Fetch boolean
 bool boolValue = Json.DecodeBool(jsonStringWithBoolean);
-</code>
+```
 
 
 
-== Parsing data ==
+## Parsing data
 
 For this example we are working with this JsonObject:
-{{{
+```json
 {
     "stringParam": "value",
     "doubleParam": 0.1,
@@ -114,12 +108,12 @@ For this example we are working with this JsonObject:
         }
     ],
 }
-}}}
+```
 
 
 To parse this JSON we need to write the following code:
 
-<code language="csharp">
+```csharp
 // The main JSON is an object
 JsonObject jsonObject = Json.Decode("-- The JSON from above --");
 
@@ -140,13 +134,13 @@ foreach (JsonObject obj in jsonArray)
 {
     int field = obj.GetInt("field").Value;
 }
-</code>
+```
 
 
 
 
 
-== STRICT mode ==
+## STRICT mode
 
 You are able to enable and disable the strict mode of the parser by changing the value of a static var.<br>
 If the STRICT mode is enabled all functions of the parser will throw exceptions on errors.<br>
@@ -154,6 +148,6 @@ If you disable it all methods will just return NULL instead of throwing an error
 
 Default and *recommended* value is *TRUE*
 
-<code language="csharp">
+```csharp
 Json.STRICT = true;
-</code>
+```
